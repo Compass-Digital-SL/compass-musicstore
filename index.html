@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AMPLIFY — The Modern Music Supply</title>
+<meta name="description" content="AMPLIFY — instruments, studio essentials and the gear that brings your ideas to life. Explore guitars, keys, drums, microphones and recording equipment. A Compass Digital portfolio concept." />
+<meta name="theme-color" content="#17191D" />
+<meta name="color-scheme" content="dark light" />
+<link rel="canonical" href="https://compass-musicstore.vercel.app/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="AMPLIFY — The Modern Music Supply" />
+<meta property="og:description" content="Find your sound. Instruments, studio essentials and the gear that brings your ideas to life." />
+<meta property="og:image" content="/assets/og.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/vendor/gsap/gsap.min.js" as="script" />
+<link rel="stylesheet" href="/style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "AMPLIFY",
+  "description": "Fictional musical instrument and music essentials store. A Compass Digital portfolio concept.",
+  "slogan": "Find Your Sound.",
+  "url": "https://compass-musicstore.vercel.app/"
+}
+</script>
+</head>
+<body data-theme="ink">
+
+<!-- ============ ORIGINAL SVG INSTRUMENT SPRITE (no photography) ============ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <symbol id="i-guitar-electric" viewBox="0 0 240 160">
+      <path d="M150 20 L205 20 L205 34 L162 34 L162 52 L150 52 Z" fill="currentColor"/>
+      <rect x="146" y="20" width="8" height="90" rx="2" fill="currentColor"/>
+      <path d="M70 60 q-34 2 -40 34 q-4 30 26 40 q40 12 70 -8 q24 -16 24 -42 q0 -24 -22 -30 q-30 -8 -58 6 Z" fill="#E9E5D9"/>
+      <path d="M96 70 q-26 4 -30 26 q-2 20 22 26 q28 6 44 -12 q10 -14 2 -30 q-12 -20 -38 -10 Z" fill="currentColor"/>
+      <circle cx="96" cy="96" r="13" fill="var(--acid)"/>
+      <rect x="150" y="12" width="6" height="6" fill="var(--acid)"/><rect x="162" y="12" width="6" height="6" fill="var(--acid)"/><rect x="174" y="12" width="6" height="6" fill="var(--acid)"/>
+      <line x1="60" y1="92" x2="150" y2="36" stroke="var(--concrete)" stroke-width="1"/>
+      <line x1="64" y1="100" x2="152" y2="44" stroke="var(--concrete)" stroke-width="1"/>
+    </symbol>
+
+    <symbol id="i-guitar-acoustic" viewBox="0 0 240 160">
+      <rect x="150" y="18" width="7" height="86" rx="2" fill="currentColor"/>
+      <path d="M150 10 L186 10 L186 26 L160 26 L160 40 L150 40 Z" fill="currentColor"/>
+      <path d="M78 46 q-44 0 -52 40 q-6 36 34 46 q44 10 72 -14 q22 -20 16 -48 q-8 -30 -44 -30 q-14 0 -26 6 Z" fill="#E9E5D9"/>
+      <circle cx="92" cy="104" r="20" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="92" cy="104" r="11" fill="var(--cobalt)"/>
+      <rect x="120" y="100" width="30" height="8" rx="2" fill="currentColor"/>
+      <line x1="70" y1="104" x2="150" y2="48" stroke="var(--concrete)" stroke-width="1"/>
+      <line x1="74" y1="112" x2="152" y2="56" stroke="var(--concrete)" stroke-width="1"/>
+    </symbol>
+
+    <symbol id="i-bass" viewBox="0 0 240 160">
+      <rect x="150" y="14" width="7" height="104" rx="2" fill="currentColor"/>
+      <path d="M150 8 L198 8 L198 22 L162 22 L162 34 L150 34 Z" fill="currentColor"/>
+      <path d="M66 66 q-40 4 -44 38 q-2 30 30 38 q42 10 66 -14 q18 -20 8 -44 q-12 -26 -44 -22 q-12 2 -22 4 Z" fill="var(--cobalt)"/>
+      <circle cx="86" cy="100" r="9" fill="var(--acid)"/>
+      <rect x="112" y="96" width="34" height="7" rx="2" fill="#E9E5D9"/>
+      <line x1="60" y1="98" x2="150" y2="40" stroke="#E9E5D9" stroke-width="1" opacity=".6"/>
+    </symbol>
+
+    <symbol id="i-keys" viewBox="0 0 240 160">
+      <rect x="24" y="52" width="192" height="60" rx="6" fill="currentColor"/>
+      <rect x="32" y="74" width="176" height="32" fill="#F3F0E8"/>
+      <g fill="#17191D">
+        <rect x="46" y="74" width="8" height="20"/><rect x="66" y="74" width="8" height="20"/>
+        <rect x="98" y="74" width="8" height="20"/><rect x="118" y="74" width="8" height="20"/><rect x="138" y="74" width="8" height="20"/>
+        <rect x="170" y="74" width="8" height="20"/><rect x="190" y="74" width="8" height="20"/>
+      </g>
+      <rect x="32" y="58" width="176" height="10" fill="var(--cobalt)"/>
+      <circle cx="42" cy="63" r="2.4" fill="var(--acid)"/><circle cx="52" cy="63" r="2.4" fill="var(--acid)"/>
+    </symbol>
+
+    <symbol id="i-drums" viewBox="0 0 240 160">
+      <ellipse cx="120" cy="118" rx="52" ry="18" fill="currentColor"/>
+      <rect x="68" y="82" width="104" height="36" fill="currentColor"/>
+      <ellipse cx="120" cy="82" rx="52" ry="16" fill="#E9E5D9"/>
+      <ellipse cx="120" cy="82" rx="38" ry="11" fill="var(--cobalt)"/>
+      <circle cx="54" cy="62" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="186" cy="58" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+      <line x1="54" y1="62" x2="54" y2="120" stroke="currentColor" stroke-width="3"/>
+      <line x1="186" y1="58" x2="186" y2="120" stroke="currentColor" stroke-width="3"/>
+      <circle cx="54" cy="62" r="4" fill="var(--acid)"/>
+    </symbol>
+
+    <symbol id="i-epad" viewBox="0 0 240 160">
+      <rect x="40" y="48" width="160" height="72" rx="10" fill="currentColor"/>
+      <rect x="56" y="62" width="40" height="32" rx="4" fill="var(--cobalt)"/>
+      <rect x="104" y="62" width="40" height="32" rx="4" fill="#E9E5D9"/>
+      <rect x="152" y="62" width="32" height="14" rx="3" fill="var(--acid)"/>
+      <circle cx="166" cy="94" r="8" fill="#E9E5D9"/>
+      <circle cx="184" cy="94" r="5" fill="var(--concrete)"/>
+      <rect x="56" y="102" width="128" height="4" rx="2" fill="var(--concrete)" opacity=".5"/>
+    </symbol>
+
+    <symbol id="i-mic" viewBox="0 0 240 160">
+      <rect x="100" y="24" width="40" height="70" rx="20" fill="currentColor"/>
+      <g stroke="var(--acid)" stroke-width="2"><line x1="108" y1="38" x2="132" y2="38"/><line x1="108" y1="50" x2="132" y2="50"/><line x1="108" y1="62" x2="132" y2="62"/><line x1="108" y1="74" x2="132" y2="74"/></g>
+      <rect x="112" y="94" width="16" height="30" fill="currentColor"/>
+      <rect x="92" y="122" width="56" height="10" rx="4" fill="currentColor"/>
+      <path d="M86 70 q0 40 34 44 q34 -4 34 -44" fill="none" stroke="var(--cobalt)" stroke-width="3"/>
+    </symbol>
+
+    <symbol id="i-interface" viewBox="0 0 240 160">
+      <rect x="36" y="44" width="168" height="72" rx="8" fill="currentColor"/>
+      <circle cx="70" cy="80" r="18" fill="#17191D" stroke="#E9E5D9" stroke-width="2"/>
+      <line x1="70" y1="80" x2="70" y2="66" stroke="var(--acid)" stroke-width="3"/>
+      <circle cx="116" cy="80" r="18" fill="#17191D" stroke="#E9E5D9" stroke-width="2"/>
+      <line x1="116" y1="80" x2="126" y2="70" stroke="var(--cobalt)" stroke-width="3"/>
+      <rect x="150" y="58" width="42" height="10" rx="3" fill="var(--cobalt)"/>
+      <g fill="var(--acid)"><rect x="150" y="76" width="6" height="12"/><rect x="160" y="72" width="6" height="16"/><rect x="170" y="68" width="6" height="20"/><rect x="180" y="74" width="6" height="14"/></g>
+    </symbol>
+
+    <symbol id="i-headphones" viewBox="0 0 240 160">
+      <path d="M60 104 V74 a60 60 0 0 1 120 0 V104" fill="none" stroke="currentColor" stroke-width="8"/>
+      <rect x="44" y="92" width="26" height="46" rx="8" fill="var(--cobalt)"/>
+      <rect x="170" y="92" width="26" height="46" rx="8" fill="var(--cobalt)"/>
+      <rect x="50" y="100" width="14" height="30" rx="4" fill="var(--acid)"/>
+    </symbol>
+
+    <symbol id="i-amp" viewBox="0 0 240 160">
+      <rect x="54" y="34" width="132" height="98" rx="8" fill="currentColor"/>
+      <rect x="66" y="46" width="108" height="56" rx="4" fill="#17191D"/>
+      <g fill="var(--concrete)" opacity=".6"><circle cx="82" cy="60" r="2"/><circle cx="96" cy="60" r="2"/><circle cx="110" cy="60" r="2"/><circle cx="124" cy="60" r="2"/><circle cx="138" cy="60" r="2"/><circle cx="152" cy="60" r="2"/><circle cx="82" cy="74" r="2"/><circle cx="96" cy="74" r="2"/><circle cx="110" cy="74" r="2"/><circle cx="124" cy="74" r="2"/><circle cx="138" cy="74" r="2"/><circle cx="152" cy="74" r="2"/></g>
+      <circle cx="118" cy="78" r="26" fill="none" stroke="var(--cobalt)" stroke-width="3"/>
+      <rect x="66" y="112" width="60" height="10" rx="3" fill="var(--acid)"/>
+      <circle cx="150" cy="117" r="5" fill="#E9E5D9"/><circle cx="166" cy="117" r="5" fill="#E9E5D9"/>
+    </symbol>
+
+    <symbol id="i-dj" viewBox="0 0 240 160">
+      <rect x="30" y="50" width="180" height="64" rx="8" fill="currentColor"/>
+      <circle cx="72" cy="82" r="22" fill="#17191D" stroke="#E9E5D9" stroke-width="2"/>
+      <circle cx="72" cy="82" r="6" fill="var(--acid)"/>
+      <circle cx="168" cy="82" r="22" fill="#17191D" stroke="#E9E5D9" stroke-width="2"/>
+      <circle cx="168" cy="82" r="6" fill="var(--cobalt)"/>
+      <rect x="108" y="64" width="6" height="36" fill="#E9E5D9"/><rect x="120" y="64" width="6" height="36" fill="#E9E5D9"/><rect x="132" y="64" width="6" height="36" fill="#E9E5D9"/>
+      <rect x="106" y="80" width="34" height="5" rx="2" fill="var(--cobalt)"/>
+    </symbol>
+
+    <symbol id="i-pick" viewBox="0 0 240 160">
+      <path d="M120 40 q44 0 44 44 q0 30 -44 56 q-44 -26 -44 -56 q0 -44 44 -44 Z" fill="var(--acid)"/>
+      <path d="M120 60 q22 0 22 24 q0 16 -22 30 q-22 -14 -22 -30 q0 -24 22 -24 Z" fill="#17191D"/>
+    </symbol>
+
+    <symbol id="wave" viewBox="0 0 120 24">
+      <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+        <line x1="6" y1="12" x2="6" y2="12"/><line x1="18" y1="6" x2="18" y2="18"/><line x1="30" y1="2" x2="30" y2="22"/><line x1="42" y1="8" x2="42" y2="16"/><line x1="54" y1="4" x2="54" y2="20"/><line x1="66" y1="10" x2="66" y2="14"/><line x1="78" y1="2" x2="78" y2="22"/><line x1="90" y1="7" x2="90" y2="17"/><line x1="102" y1="4" x2="102" y2="20"/><line x1="114" y1="11" x2="114" y2="13"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="siteNav">
+  <a class="nav__brand" href="#top" aria-label="AMPLIFY home">
+    <svg class="nav__wave" aria-hidden="true"><use href="#wave"/></svg>
+    <span>AMPLIFY</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#categories">Shop</a>
+    <a href="#featured">Instruments</a>
+    <a href="#essentials">Essentials</a>
+    <a href="#studio">Studio</a>
+    <a href="#faq">Help</a>
+  </nav>
+  <div class="nav__actions">
+    <button class="nav__cart" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
+      Cart <span class="nav__count" id="cartCount" aria-live="polite">0</span>
+    </button>
+    <button class="nav__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile" hidden>
+  <a href="#categories">Shop</a>
+  <a href="#featured">Instruments</a>
+  <a href="#essentials">Essentials</a>
+  <a href="#studio">Studio</a>
+  <a href="#faq">Help</a>
+  <a href="#inquiry" class="mobile-menu__cta">Talk to us</a>
+</nav>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <canvas class="hero__eq" id="heroEq" aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <p class="kicker hero__kicker"><span>Instruments</span> / <span>Sound</span> / <span>Expression</span></p>
+    <h1 class="hero__title" id="heroTitle">
+      <span class="line"><span>MAKE</span></span>
+      <span class="line"><span>SOME</span></span>
+      <span class="line hero__title--accent"><span>NOISE.</span></span>
+    </h1>
+    <div class="hero__aside">
+      <p class="hero__lede">Everything you need to find your sound — instruments, studio essentials and the gear that brings your ideas to life.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#featured">Explore the Collection</a>
+        <a class="btn btn--ghost" href="#essentials">Shop Essentials</a>
+      </div>
+      <p class="mono hero__tag">AMPLIFY — THE MODERN MUSIC SUPPLY</p>
+    </div>
+  </div>
+  <svg class="hero__guitar" aria-hidden="true"><use href="#i-guitar-electric"/></svg>
+  <p class="mono hero__scroll">SCROLL / 01 — FIND YOUR SOUND</p>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="cats" id="categories" aria-labelledby="catsTitle" data-theme="paper">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 02 — SHOP BY CATEGORY</p>
+    <h2 class="band-head__title" id="catsTitle">Pick a direction.</h2>
+  </div>
+  <ul class="cat-grid" role="list">
+    <li class="cat cat--lg"><a href="#featured" data-filter="Electric Guitars"><svg aria-hidden="true"><use href="#i-guitar-electric"/></svg><span class="mono">01</span><h3>Electric Guitars</h3></a></li>
+    <li class="cat"><a href="#featured" data-filter="Acoustic Guitars"><svg aria-hidden="true"><use href="#i-guitar-acoustic"/></svg><span class="mono">02</span><h3>Acoustic Guitars</h3></a></li>
+    <li class="cat"><a href="#featured" data-filter="Bass Guitars"><svg aria-hidden="true"><use href="#i-bass"/></svg><span class="mono">03</span><h3>Bass Guitars</h3></a></li>
+    <li class="cat cat--wide"><a href="#featured" data-filter="Keys"><svg aria-hidden="true"><use href="#i-keys"/></svg><span class="mono">04</span><h3>Keyboards &amp; Digital Pianos</h3></a></li>
+    <li class="cat"><a href="#featured" data-filter="Drums"><svg aria-hidden="true"><use href="#i-drums"/></svg><span class="mono">05</span><h3>Drums &amp; Percussion</h3></a></li>
+    <li class="cat"><a href="#featured" data-filter="Microphones"><svg aria-hidden="true"><use href="#i-mic"/></svg><span class="mono">06</span><h3>Microphones</h3></a></li>
+    <li class="cat cat--dark"><a href="#featured" data-filter="Studio"><svg aria-hidden="true"><use href="#i-interface"/></svg><span class="mono">07</span><h3>Studio &amp; Recording</h3></a></li>
+    <li class="cat"><a href="#featured" data-filter="DJ &amp; Audio"><svg aria-hidden="true"><use href="#i-dj"/></svg><span class="mono">08</span><h3>DJ &amp; Audio Equipment</h3></a></li>
+    <li class="cat"><a href="#essentials" data-filter=""><svg aria-hidden="true"><use href="#i-pick"/></svg><span class="mono">09</span><h3>Strings &amp; Accessories</h3></a></li>
+    <li class="cat cat--acid"><a href="#essentials" data-filter=""><svg aria-hidden="true"><use href="#i-headphones"/></svg><span class="mono">10</span><h3>Music Essentials</h3></a></li>
+  </ul>
+</section>
+
+<!-- ============ FEATURED ============ -->
+<section class="featured" id="featured" aria-labelledby="featTitle" data-theme="ink">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 03 — FEATURED INSTRUMENTS</p>
+    <h2 class="band-head__title" id="featTitle">The gear, up close.</h2>
+    <p class="note mono">Illustrative sample products &amp; values — not real retail prices, specs or stock.</p>
+  </div>
+
+  <div class="shop-controls">
+    <div class="filters" id="filters" role="group" aria-label="Filter products by category"></div>
+    <div class="search">
+      <label class="visually-hidden" for="searchInput">Search instruments</label>
+      <input type="search" id="searchInput" placeholder="Search instruments…" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid">
+    <!-- 1 -->
+    <article class="product" data-cat="Electric Guitars" data-name="Voltage VX Electric Guitar" data-code="AMP-EG-014" data-price="1180">
+      <div class="product__art" data-sym="i-guitar-electric"><svg aria-hidden="true"><use href="#i-guitar-electric"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-EG-014</span><span class="mono product__cat">Electric Guitars</span></div>
+      <h3 class="product__name">Voltage VX Electric Guitar</h3>
+      <p class="product__desc">A fast, bright solid-body built for players chasing a cutting lead tone.</p>
+      <div class="product__foot"><span class="product__price">≈ $1,180 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 2 -->
+    <article class="product" data-cat="Acoustic Guitars" data-name="Driftwood Grand Acoustic" data-code="AMP-AC-021" data-price="860">
+      <div class="product__art" data-sym="i-guitar-acoustic"><svg aria-hidden="true"><use href="#i-guitar-acoustic"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-AC-021</span><span class="mono product__cat">Acoustic Guitars</span></div>
+      <h3 class="product__name">Driftwood Grand Acoustic</h3>
+      <p class="product__desc">A warm grand-body acoustic with an open, resonant voice for the room.</p>
+      <div class="product__foot"><span class="product__price">≈ $860 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 3 -->
+    <article class="product" data-cat="Bass Guitars" data-name="Lowend Mk II Bass" data-code="AMP-BS-008" data-price="990">
+      <div class="product__art" data-sym="i-bass"><svg aria-hidden="true"><use href="#i-bass"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-BS-008</span><span class="mono product__cat">Bass Guitars</span></div>
+      <h3 class="product__name">Lowend Mk II Bass</h3>
+      <p class="product__desc">A deep, punchy four-string that sits right in the pocket of any mix.</p>
+      <div class="product__foot"><span class="product__price">≈ $990 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 4 -->
+    <article class="product" data-cat="Keys" data-name="Cascade 88 Digital Keyboard" data-code="AMP-KB-031" data-price="1340">
+      <div class="product__art" data-sym="i-keys"><svg aria-hidden="true"><use href="#i-keys"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-KB-031</span><span class="mono product__cat">Keys</span></div>
+      <h3 class="product__name">Cascade 88 Digital Keyboard</h3>
+      <p class="product__desc">Full weighted keys and a clean sound set for writing and practice.</p>
+      <div class="product__foot"><span class="product__price">≈ $1,340 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 5 -->
+    <article class="product" data-cat="Keys" data-name="Nocturne Stage Piano" data-code="AMP-SP-004" data-price="1890">
+      <div class="product__art" data-sym="i-keys"><svg aria-hidden="true"><use href="#i-keys"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-SP-004</span><span class="mono product__cat">Keys</span></div>
+      <h3 class="product__name">Nocturne Stage Piano</h3>
+      <p class="product__desc">A gig-ready stage piano with fast response and expressive dynamics.</p>
+      <div class="product__foot"><span class="product__price">≈ $1,890 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 6 -->
+    <article class="product" data-cat="Drums" data-name="Breakbeat Acoustic Drum Kit" data-code="AMP-DR-017" data-price="1620">
+      <div class="product__art" data-sym="i-drums"><svg aria-hidden="true"><use href="#i-drums"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-DR-017</span><span class="mono product__cat">Drums</span></div>
+      <h3 class="product__name">Breakbeat Acoustic Drum Kit</h3>
+      <p class="product__desc">A five-piece kit with a tight, punchy character for stage and studio.</p>
+      <div class="product__foot"><span class="product__price">≈ $1,620 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 7 -->
+    <article class="product" data-cat="Drums" data-name="Pulse Pad Electronic Drums" data-code="AMP-ED-002" data-price="1120">
+      <div class="product__art" data-sym="i-epad"><svg aria-hidden="true"><use href="#i-epad"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-ED-002</span><span class="mono product__cat">Drums</span></div>
+      <h3 class="product__name">Pulse Pad Electronic Drums</h3>
+      <p class="product__desc">A compact electronic kit for quiet practice and late-night ideas.</p>
+      <div class="product__foot"><span class="product__price">≈ $1,120 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 8 -->
+    <article class="product" data-cat="Microphones" data-name="Clarity C1 Studio Microphone" data-code="AMP-MC-009" data-price="310">
+      <div class="product__art" data-sym="i-mic"><svg aria-hidden="true"><use href="#i-mic"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-MC-009</span><span class="mono product__cat">Microphones</span></div>
+      <h3 class="product__name">Clarity C1 Studio Microphone</h3>
+      <p class="product__desc">A clean large-diaphragm condenser for vocals and acoustic sources.</p>
+      <div class="product__foot"><span class="product__price">≈ $310 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 9 -->
+    <article class="product" data-cat="Studio" data-name="Flux 2x2 Audio Interface" data-code="AMP-IF-012" data-price="240">
+      <div class="product__art" data-sym="i-interface"><svg aria-hidden="true"><use href="#i-interface"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-IF-012</span><span class="mono product__cat">Studio</span></div>
+      <h3 class="product__name">Flux 2x2 Audio Interface</h3>
+      <p class="product__desc">A simple two-in, two-out interface to get ideas into your computer.</p>
+      <div class="product__foot"><span class="product__price">≈ $240 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 10 -->
+    <article class="product" data-cat="Studio" data-name="Monitor One Studio Headphones" data-code="AMP-HP-005" data-price="180">
+      <div class="product__art" data-sym="i-headphones"><svg aria-hidden="true"><use href="#i-headphones"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-HP-005</span><span class="mono product__cat">Studio</span></div>
+      <h3 class="product__name">Monitor One Studio Headphones</h3>
+      <p class="product__desc">Closed-back headphones with a flat, honest response for mixing.</p>
+      <div class="product__foot"><span class="product__price">≈ $180 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 11 -->
+    <article class="product" data-cat="Amps" data-name="Overdrive 40 Guitar Amplifier" data-code="AMP-AM-019" data-price="420">
+      <div class="product__art" data-sym="i-amp"><svg aria-hidden="true"><use href="#i-amp"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-AM-019</span><span class="mono product__cat">Amps</span></div>
+      <h3 class="product__name">Overdrive 40 Guitar Amplifier</h3>
+      <p class="product__desc">A versatile combo amp with clean and driven voices for rehearsal.</p>
+      <div class="product__foot"><span class="product__price">≈ $420 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+    <!-- 12 -->
+    <article class="product" data-cat="DJ &amp; Audio" data-name="Nightshift DJ Controller" data-code="AMP-DJ-006" data-price="560">
+      <div class="product__art" data-sym="i-dj"><svg aria-hidden="true"><use href="#i-dj"/></svg></div>
+      <div class="product__meta"><span class="mono product__code">AMP-DJ-006</span><span class="mono product__cat">DJ &amp; Audio</span></div>
+      <h3 class="product__name">Nightshift DJ Controller</h3>
+      <p class="product__desc">A two-deck controller with jog wheels and a built-in mixer section.</p>
+      <div class="product__foot"><span class="product__price">≈ $560 <small class="mono">illus.</small></span><div class="product__btns"><button class="chip-btn" data-view>Quick view</button><button class="chip-btn chip-btn--add" data-add>Add</button></div></div>
+    </article>
+  </div>
+  <p class="empty-state" id="emptyState" hidden>No instruments match that search. <button class="link-btn" id="clearSearch">Clear</button></p>
+</section>
+
+<!-- ============ SOUND OF EACH CATEGORY ============ -->
+<section class="sound" aria-labelledby="soundTitle" data-theme="paper">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 04 — THE SOUND OF EACH CATEGORY</p>
+    <h2 class="band-head__title" id="soundTitle">Four families. One shop.</h2>
+  </div>
+  <div class="sound__track">
+    <article class="sound__panel"><svg aria-hidden="true"><use href="#i-guitar-acoustic"/></svg><p class="mono">STRINGS</p><h3>Feel every note.</h3></article>
+    <article class="sound__panel sound__panel--cobalt"><svg aria-hidden="true"><use href="#i-keys"/></svg><p class="mono">KEYS</p><h3>Find your next harmony.</h3></article>
+    <article class="sound__panel sound__panel--dark"><svg aria-hidden="true"><use href="#i-drums"/></svg><p class="mono">DRUMS</p><h3>Set the rhythm.</h3></article>
+    <article class="sound__panel sound__panel--acid"><svg aria-hidden="true"><use href="#i-mic"/></svg><p class="mono">STUDIO</p><h3>Capture every idea.</h3></article>
+  </div>
+</section>
+
+<!-- ============ ESSENTIALS ============ -->
+<section class="essentials" id="essentials" aria-labelledby="essTitle" data-theme="ink">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 05 — MUSIC ESSENTIALS</p>
+    <h2 class="band-head__title" id="essTitle">The small stuff matters.</h2>
+  </div>
+  <ul class="ess-grid" role="list">
+    <li>Guitar picks</li><li>Guitar straps</li><li>Instrument cables</li><li>Strings</li>
+    <li>Tuners</li><li>Capos</li><li>Drumsticks</li><li>Pedals</li>
+    <li>Keyboard stands</li><li>Music stands</li><li>Headphones</li><li>Cleaning &amp; care</li>
+  </ul>
+</section>
+
+<!-- ============ CREATIVE SPACE ============ -->
+<section class="studio" id="studio" aria-labelledby="studioTitle" data-theme="paper">
+  <canvas class="studio__eq" id="studioEq" aria-hidden="true"></canvas>
+  <div class="studio__inner">
+    <p class="mono band-head__label">/ 06 — THE CREATIVE SPACE</p>
+    <h2 class="studio__title" id="studioTitle">YOUR NEXT SOUND STARTS HERE.</h2>
+    <p class="studio__lede">Rehearsal rooms at 2am. A vocal take that finally lands. The first time a riff clicks. AMPLIFY is built for the part of music that happens before anyone else hears it.</p>
+  </div>
+</section>
+
+<!-- ============ WHY AMPLIFY ============ -->
+<section class="why" aria-labelledby="whyTitle" data-theme="ink">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 07 — WHY AMPLIFY</p>
+    <h2 class="band-head__title" id="whyTitle">Built around your sound.</h2>
+  </div>
+  <div class="why-grid">
+    <article><span class="mono">A</span><h3>Every direction</h3><p>Instruments for players chasing any style, from first chord to main stage.</p></article>
+    <article><span class="mono">B</span><h3>Practice &amp; performance</h3><p>The essentials that keep rehearsals moving and shows running.</p></article>
+    <article><span class="mono">C</span><h3>Home &amp; pro studios</h3><p>Recording gear that scales from a bedroom setup to a full room.</p></article>
+    <article><span class="mono">D</span><h3>Tools to grow</h3><p>Gear chosen to help you develop your sound over time, not just today.</p></article>
+  </div>
+</section>
+
+<!-- ============ ORDER INQUIRY ============ -->
+<section class="inquiry" id="inquiry" aria-labelledby="inqTitle" data-theme="paper">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 08 — TALK TO US</p>
+    <h2 class="band-head__title" id="inqTitle">Send an enquiry.</h2>
+    <p class="note mono">No payment is taken here. This sends your list to AMPLIFY so a person can reply.</p>
+  </div>
+  <form class="inq-form" id="inqForm" novalidate>
+    <div class="inq-form__row">
+      <label>Name<input type="text" id="inqName" autocomplete="name" required /></label>
+      <label>Email<input type="email" id="inqEmail" autocomplete="email" required /></label>
+    </div>
+    <div class="inq-form__row">
+      <label>Phone<input type="tel" id="inqPhone" autocomplete="tel" /></label>
+      <label>Notes<input type="text" id="inqNotes" placeholder="Anything we should know?" /></label>
+    </div>
+    <div class="inq-summary" id="inqSummary" aria-live="polite">
+      <p class="mono">YOUR LIST</p>
+      <ul id="inqList"><li class="inq-empty">Your cart is empty — add a few instruments above.</li></ul>
+      <p class="inq-total" id="inqTotal"></p>
+    </div>
+    <div class="inq-actions">
+      <button type="button" class="btn btn--primary" id="sendWhatsApp">Review &amp; send via WhatsApp</button>
+      <button type="button" class="btn btn--ink" id="sendEmail">Send via email</button>
+      <button type="button" class="btn btn--ghost" id="copyOrder">Copy summary</button>
+    </div>
+    <p class="mono inq-config" id="inqConfig"></p>
+  </form>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" aria-labelledby="faqTitle" data-theme="ink">
+  <div class="band-head">
+    <p class="mono band-head__label">/ 09 — HELP</p>
+    <h2 class="band-head__title" id="faqTitle">Good to know.</h2>
+  </div>
+  <div class="faq-list">
+    <details><summary>Is this a real shop?</summary><p>No. AMPLIFY is a fictional brand and a Compass Digital portfolio concept. Products, codes and values are illustrative samples, not real items, specs or prices.</p></details>
+    <details><summary>How do I place an order?</summary><p>Add instruments to your cart, open the enquiry form, review your list, then hand it off to WhatsApp or email. You review everything before anything is sent.</p></details>
+    <details><summary>Can I pay on the site?</summary><p>No. There is no payment gateway. Nothing is charged, reserved or confirmed here — an enquiry simply starts a conversation.</p></details>
+    <details><summary>Where are the contact details?</summary><p>The WhatsApp number and email on this page are clearly marked placeholders. A real deployment would swap in AMPLIFY's own contact points.</p></details>
+    <details><summary>Does my cart save?</summary><p>Yes — your cart is kept in your browser's local storage, so it is still there if you come back later on the same device.</p></details>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" aria-labelledby="finalTitle" data-theme="ink">
+  <h2 class="final__title" id="finalTitle"><span class="line"><span>DON'T JUST PLAY.</span></span><span class="line final__title--accent"><span>CREATE.</span></span></h2>
+  <a class="btn btn--primary btn--lg" href="#featured">Explore the Collection</a>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" data-theme="ink">
+  <div class="footer__top">
+    <a class="footer__brand" href="#top"><svg aria-hidden="true"><use href="#wave"/></svg> AMPLIFY</a>
+    <p class="footer__line">Find Your Sound.</p>
+  </div>
+  <div class="footer__cols">
+    <div><p class="mono">SHOP</p><ul role="list"><li><a href="#featured">Electric Guitars</a></li><li><a href="#featured">Keys</a></li><li><a href="#featured">Drums</a></li><li><a href="#featured">Studio</a></li></ul></div>
+    <div><p class="mono">MORE</p><ul role="list"><li><a href="#essentials">Essentials</a></li><li><a href="#studio">The Creative Space</a></li><li><a href="#faq">Help</a></li></ul></div>
+    <div><p class="mono">CONTACT <span class="footer__ph">placeholder</span></p><ul role="list"><li><a href="#inquiry" id="footWa">WhatsApp: +00 000 000 0000</a></li><li><a href="#inquiry" id="footEmail">hello@amplify.example</a></li></ul></div>
+  </div>
+  <div class="footer__base">
+    <p class="mono">© <span id="year"></span> AMPLIFY — a fictional Compass Digital portfolio concept.</p>
+    <p class="mono">No real products, prices, reviews or stock. Contact details are placeholders.</p>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-scrim" id="scrim" hidden></div>
+<aside class="cart" id="cart" aria-label="Shopping cart" aria-hidden="true" role="dialog">
+  <div class="cart__head"><h2 class="mono">YOUR CART</h2><button class="cart__close" id="cartClose" aria-label="Close cart">✕</button></div>
+  <ul class="cart__items" id="cartItems"></ul>
+  <p class="cart__empty" id="cartEmpty">Nothing here yet. Add something to make some noise.</p>
+  <div class="cart__foot">
+    <p class="note mono">Illustrative values only — not a real total.</p>
+    <p class="cart__total"><span>Subtotal</span><span id="cartTotal">≈ $0</span></p>
+    <a href="#inquiry" class="btn btn--primary btn--full" id="cartInquiry">Start enquiry</a>
+    <button class="link-btn" id="cartClear">Clear cart</button>
+  </div>
+</aside>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName" aria-hidden="true" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel" role="document">
+    <button class="modal__close" aria-label="Close" data-close>✕</button>
+    <div class="modal__art" id="modalArt"></div>
+    <div class="modal__body">
+      <span class="mono" id="modalCode"></span>
+      <span class="mono modal__cat" id="modalCat"></span>
+      <h2 id="modalName"></h2>
+      <p id="modalDesc"></p>
+      <p class="modal__price" id="modalPrice"></p>
+      <p class="note mono">Illustrative sample — not a real product, spec or price.</p>
+      <div class="modal__actions"><button class="btn btn--primary" id="modalAdd">Add to cart</button></div>
+      <div class="modal__related"><p class="mono">YOU MIGHT ALSO LIKE</p><div id="modalRelated"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="/vendor/gsap/gsap.min.js" defer></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="/script.js" defer></script>
+</body>
+</html>
